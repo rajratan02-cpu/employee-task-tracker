@@ -1,0 +1,640 @@
+.dashboard {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.page-header p {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.welcome-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.welcome-message .material-icons {
+  color: #f59e0b;
+  font-size: 21px;
+}
+
+/* =========================
+   STATISTICS
+========================= */
+
+.stats-container {
+  display: grid;
+
+  grid-template-columns: repeat(5, 1fr);
+
+  gap: 16px;
+
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  min-height: 115px;
+
+  background: white;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 14px;
+
+  padding: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.stat-content p {
+  margin: 0 0 8px;
+
+  color: #6b7280;
+
+  font-size: 14px;
+
+  font-weight: 500;
+}
+
+.stat-content h2 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 32px;
+
+  font-weight: 700;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-icon .material-icons {
+  font-size: 24px;
+}
+
+/* Total */
+
+.total {
+  border-color: #dbe5ff;
+}
+
+.total .stat-icon {
+  background: #eaf0ff;
+  color: #2563eb;
+}
+
+/* My Tasks */
+
+.my-tasks {
+  border-color: #dbe5ff;
+}
+
+.my-tasks .stat-icon {
+  background: #eaf0ff;
+  color: #2563eb;
+}
+
+/* To Do */
+
+.todo-card {
+  border-color: #dbe5ff;
+}
+
+.todo-card .stat-icon {
+  background: #eaf0ff;
+  color: #2563eb;
+}
+
+/* Progress */
+
+.progress {
+  border-color: #fde7b0;
+}
+
+.progress .stat-icon {
+  background: #fff3d6;
+  color: #f59e0b;
+}
+
+/* Completed */
+
+.completed {
+  border-color: #ccebd8;
+}
+
+.completed .stat-icon {
+  background: #e4f8eb;
+  color: #16a34a;
+}
+
+/* =========================
+   MIDDLE SECTION
+========================= */
+
+.middle-section {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 20px;
+
+  margin-bottom: 20px;
+}
+
+/* =========================
+   COMMON CARD
+========================= */
+
+.dashboard-card {
+  background: white;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 14px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 20px 22px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.card-header h2 {
+  margin: 0;
+
+  font-size: 17px;
+
+  font-weight: 650;
+
+  color: #111827;
+}
+
+/* =========================
+   TASK STATUS
+========================= */
+
+.status-content {
+  min-height: 230px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 50px;
+
+  padding: 20px;
+}
+
+/* Donut */
+
+.donut-chart {
+  position: relative;
+
+  width: 170px;
+  height: 170px;
+
+  min-width: 170px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.donut-chart::before {
+  content: '';
+
+  position: absolute;
+
+  width: 110px;
+  height: 110px;
+
+  background: white;
+
+  border-radius: 50%;
+}
+
+.donut-center {
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+}
+
+.donut-center strong {
+  font-size: 26px;
+
+  color: #111827;
+}
+
+.donut-center span {
+  color: #6b7280;
+
+  font-size: 12px;
+}
+
+/* Status List */
+
+.status-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+.status-item {
+  display: grid;
+
+  grid-template-columns: 10px 110px 35px;
+
+  align-items: center;
+
+  gap: 8px;
+
+  font-size: 13px;
+
+  color: #4b5563;
+}
+
+.status-item strong {
+  color: #111827;
+
+  text-align: right;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+}
+
+.todo {
+  background: #2563eb;
+}
+
+.in-progress {
+  background: #f59e0b;
+}
+
+.review {
+  background: #8b5cf6;
+}
+
+.completed-dot {
+  background: #22c55e;
+}
+
+/* =========================
+   DEADLINES
+========================= */
+
+.deadline-list {
+  padding: 8px 20px 16px;
+}
+
+.deadline-item {
+  min-height: 62px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.deadline-item:last-child {
+  border-bottom: none;
+}
+
+.deadline-info {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.deadline-info strong {
+  color: #1f2937;
+
+  font-size: 13px;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+.deadline-info span {
+  color: #6b7280;
+
+  font-size: 12px;
+}
+
+.deadline-badge {
+  padding: 6px 10px;
+
+  border-radius: 7px;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.overdue {
+  background: #fee2e2;
+
+  color: #dc2626;
+}
+
+.warning {
+  background: #fff3d6;
+
+  color: #d97706;
+}
+
+.no-deadlines {
+  min-height: 210px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: #9ca3af;
+}
+
+.no-deadlines .material-icons {
+  font-size: 36px;
+
+  margin-bottom: 8px;
+}
+
+.no-deadlines p {
+  margin: 0;
+
+  font-size: 13px;
+}
+
+/* =========================
+   RECENT TASKS
+========================= */
+
+.recent-card {
+  overflow: hidden;
+}
+
+.table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f8fafc;
+}
+
+th {
+  padding: 13px 18px;
+
+  text-align: left;
+
+  color: #4b5563;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+td {
+  padding: 14px 18px;
+
+  border-top: 1px solid #f0f1f3;
+
+  color: #374151;
+
+  font-size: 13px;
+}
+
+tbody tr:hover {
+  background: #fafbfc;
+}
+
+.task-name {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  font-weight: 600;
+
+  color: #1f2937;
+}
+
+.task-name .material-icons {
+  font-size: 16px;
+
+  color: #6b7280;
+}
+
+/* =========================
+   STATUS BADGES
+========================= */
+
+.status-badge,
+.priority-badge {
+  display: inline-block;
+
+  padding: 5px 9px;
+
+  border-radius: 6px;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+.status-progress {
+  background: #e8efff;
+
+  color: #2563eb;
+}
+
+.status-completed {
+  background: #dcfce7;
+
+  color: #16a34a;
+}
+
+.status-todo {
+  background: #e8efff;
+
+  color: #2563eb;
+}
+
+.status-review {
+  background: #f0e7ff;
+
+  color: #7c3aed;
+}
+
+/* =========================
+   PRIORITY
+========================= */
+
+.priority-high {
+  background: #fee2e2;
+
+  color: #dc2626;
+}
+
+.priority-medium {
+  background: #fff3d6;
+
+  color: #d97706;
+}
+
+.priority-low {
+  background: #dcfce7;
+
+  color: #16a34a;
+}
+
+/* =========================
+   NO TASKS
+========================= */
+
+.no-tasks {
+  text-align: center;
+
+  padding: 35px;
+
+  color: #9ca3af;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1200px) {
+  .stats-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1000px) {
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .middle-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 12px;
+  }
+
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+
+  .status-content {
+    flex-direction: column;
+
+    gap: 25px;
+  }
+
+  .status-list {
+    width: 100%;
+  }
+
+  .welcome-message {
+    display: none;
+  }
+}

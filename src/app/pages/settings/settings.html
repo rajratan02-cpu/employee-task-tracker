@@ -1,0 +1,288 @@
+<div class="settings-page">
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h2>Settings</h2>
+      <p>Manage your TaskTracker preferences</p>
+    </div>
+  </div>
+
+  <!-- =========================
+       LANGUAGE & REGION
+  ========================== -->
+
+  <div class="settings-card">
+    <div class="card-header">
+      <div>
+        <h3>🌐 Language & Region</h3>
+        <p>Configure your language and regional preferences.</p>
+      </div>
+    </div>
+
+    <div class="settings-content">
+      <!-- Language -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>Language</strong>
+          <span>Select your preferred language.</span>
+        </div>
+
+        <select [(ngModel)]="language">
+          <option value="English">English</option>
+          <option value="Spanish">Spanish</option>
+          <option value="French">French</option>
+          <option value="German">German</option>
+          <option value="Italian">Italian</option>
+          <option value="Portuguese">Portuguese</option>
+          <option value="Chinese">Chinese</option>
+          <option value="Japanese">Japanese</option>
+          <option value="Korean">Korean</option>
+          <option value="Arabic">Arabic</option>
+        </select>
+      </div>
+
+      <!-- Timezone -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>Timezone</strong>
+          <span>Select your local timezone.</span>
+        </div>
+
+        <select [(ngModel)]="timezone">
+          <option value="Asia/Kolkata">India Standard Time</option>
+
+          <option value="America/New_York">Eastern Time</option>
+
+          <option value="America/Chicago">Central Time</option>
+
+          <option value="America/Los_Angeles">Pacific Time</option>
+
+          <option value="Europe/London">Greenwich Mean Time</option>
+
+          <option value="Europe/Berlin">Central European Time</option>
+
+          <option value="Asia/Tokyo">Japan Standard Time</option>
+
+          <option value="Australia/Sydney">Australian Eastern Time</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       NOTIFICATIONS
+  ========================== -->
+
+  <div class="settings-card">
+    <div class="card-header">
+      <div>
+        <h3>🔔 Notifications</h3>
+        <p>Control how you receive task notifications.</p>
+      </div>
+    </div>
+
+    <div class="settings-content">
+      <!-- Email -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>Email Notifications</strong>
+          <span>Receive notifications about task updates.</span>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="emailNotifications" />
+
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Reminders -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>Task Reminders</strong>
+          <span>Receive reminders about upcoming deadlines.</span>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="taskReminders" />
+
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Assignment -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>Assignment Notifications</strong>
+          <span>Get notified when a task is assigned to you.</span>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="assignmentNotifications" />
+
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Deadline -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>Deadline Alerts</strong>
+          <span>Receive alerts when task deadlines are approaching.</span>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="deadlineAlerts" />
+
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       PRODUCTIVITY
+  ========================== -->
+
+  <div class="settings-card">
+    <div class="card-header">
+      <div>
+        <h3>🧠 Productivity</h3>
+        <p>Customize how you manage and view your tasks.</p>
+      </div>
+    </div>
+
+    <div class="settings-content">
+      <!-- Task View -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>Default Task View</strong>
+          <span>Choose how your tasks are displayed.</span>
+        </div>
+
+        <select [(ngModel)]="defaultTaskView">
+          <option value="List">List</option>
+          <option value="Board">Board</option>
+        </select>
+      </div>
+
+      <!-- Tasks per page -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>Tasks Per Page</strong>
+          <span>Choose how many tasks appear on the task list.</span>
+        </div>
+
+        <select [(ngModel)]="tasksPerPage">
+          <option [ngValue]="10">10</option>
+          <option [ngValue]="20">20</option>
+          <option [ngValue]="50">50</option>
+          <option [ngValue]="100">100</option>
+        </select>
+      </div>
+
+      <!-- Sorting -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>Default Task Sorting</strong>
+          <span>Choose how tasks are ordered.</span>
+        </div>
+
+        <select [(ngModel)]="defaultSorting">
+          <option value="Due Date">Due Date</option>
+          <option value="Priority">Priority</option>
+          <option value="Created Date">Created Date</option>
+          <option value="Status">Status</option>
+        </select>
+      </div>
+
+      <!-- Confirm delete -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>Confirm Before Delete</strong>
+          <span>Ask for confirmation before deleting a task.</span>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="confirmBeforeDelete" />
+
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       GOALS & PERFORMANCE
+  ========================== -->
+
+  <div class="settings-card">
+    <div class="card-header">
+      <div>
+        <h3>🎯 Goals & Performance</h3>
+        <p>Set personal productivity goals and track your progress.</p>
+      </div>
+    </div>
+
+    <div class="settings-content">
+      <!-- Daily Goal -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>Daily Task Goal</strong>
+          <span>Number of tasks you want to complete each day.</span>
+        </div>
+
+        <input class="number-input" type="number" min="1" max="100" [(ngModel)]="dailyTaskGoal" />
+      </div>
+
+      <!-- Weekly Goal -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>Weekly Task Goal</strong>
+          <span>Number of tasks you want to complete each week.</span>
+        </div>
+
+        <input class="number-input" type="number" min="1" max="500" [(ngModel)]="weeklyTaskGoal" />
+      </div>
+
+      <!-- Statistics -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>Productivity Statistics</strong>
+          <span>Show productivity statistics on the dashboard.</span>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="productivityStatistics" />
+
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Streak -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>Completion Streak</strong>
+          <span>Track consecutive days of completed tasks.</span>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="completionStreak" />
+
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+  <!-- =========================
+       SAVE
+  ========================== -->
+
+  <div class="settings-actions">
+    <button type="button" class="save-btn" (click)="saveSettings()">
+      <span class="material-icons">save</span>
+
+      Save Changes
+    </button>
+  </div>
+</div>

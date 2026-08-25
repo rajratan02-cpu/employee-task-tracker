@@ -1,0 +1,144 @@
+.navbar {
+  height: 70px;
+  background: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 28px;
+
+  border-bottom: 1px solid #e5e7eb;
+
+  flex-shrink: 0;
+}
+
+.left-section {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.left-section h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #111827;
+}
+
+.menu-btn {
+  width: 42px;
+  height: 42px;
+
+  border: none;
+  background: transparent;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.menu-btn:hover {
+  background: #f3f4f6;
+}
+
+.menu-btn .material-icons {
+  font-size: 26px;
+  color: #111827;
+}
+
+/* Right side */
+
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Notification */
+
+.notification-btn {
+  position: relative;
+
+  width: 42px;
+  height: 42px;
+
+  border: none;
+  background: transparent;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+}
+
+.notification-btn .material-icons {
+  font-size: 25px;
+  color: #111827;
+}
+
+.notification-badge {
+  position: absolute;
+
+  top: 2px;
+  right: 1px;
+
+  min-width: 17px;
+  height: 17px;
+
+  padding: 0 4px;
+
+  border-radius: 20px;
+
+  background: #dc2626;
+  color: white;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Profile */
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  cursor: pointer;
+}
+
+.profile img {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.profile-info strong {
+  color: #111827;
+  font-size: 14px;
+}
+
+.profile-info small {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.arrow {
+  font-size: 20px;
+  color: #6b7280;
+}

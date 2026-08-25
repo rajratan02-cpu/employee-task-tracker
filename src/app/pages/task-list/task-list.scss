@@ -1,0 +1,451 @@
+.task-page {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 28px;
+  color: #111827;
+}
+
+.page-header p {
+  margin: 7px 0 0;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+/* Create Button */
+
+.create-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  background: #2563eb;
+  color: white;
+
+  padding: 13px 22px;
+
+  border-radius: 8px;
+
+  text-decoration: none;
+
+  font-weight: 600;
+
+  transition: 0.2s;
+}
+
+.create-btn:hover {
+  background: #1d4ed8;
+}
+
+.create-btn .material-icons {
+  font-size: 20px;
+}
+
+/* =========================
+   FILTERS
+========================= */
+
+.filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+
+  padding: 24px 0;
+}
+
+/* Search */
+
+.search-box {
+  width: 280px;
+  height: 48px;
+
+  border: 1px solid #d9dee8;
+  border-radius: 8px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 14px;
+
+  background: white;
+}
+
+.search-box .material-icons {
+  color: #6b7280;
+  margin-right: 9px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+
+  width: 100%;
+
+  font-size: 14px;
+}
+
+/* Filters */
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.filter-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.filter-group select {
+  width: 160px;
+  height: 48px;
+
+  border: 1px solid #d9dee8;
+  border-radius: 8px;
+
+  padding: 0 12px;
+
+  background: white;
+
+  font-size: 14px;
+
+  outline: none;
+}
+
+/* Reset */
+
+.reset-btn {
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 0 18px;
+
+  border: 1px solid #d9dee8;
+  border-radius: 8px;
+
+  background: white;
+
+  cursor: pointer;
+
+  font-weight: 600;
+
+  color: #4b5563;
+}
+
+.reset-btn:hover {
+  background: #f3f4f6;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f8fafc;
+}
+
+th {
+  text-align: left;
+
+  padding: 16px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: #374151;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+td {
+  padding: 17px 16px;
+
+  border-bottom: 1px solid #edf0f4;
+
+  color: #374151;
+
+  font-size: 14px;
+}
+
+tbody tr:hover {
+  background: #fafbfc;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Task */
+
+.task-title {
+  font-weight: 600;
+  color: #111827;
+}
+
+/* =========================
+   ASSIGNEE
+========================= */
+
+.assignee {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-image {
+  width: 36px;
+  height: 36px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  border: 2px solid #ffffff;
+
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.status-badge,
+.priority-badge {
+  display: inline-block;
+
+  padding: 6px 11px;
+
+  border-radius: 6px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+/* Status */
+
+.status-badge.todo {
+  background: #e8efff;
+  color: #2563eb;
+}
+
+.status-badge.progress {
+  background: #e8efff;
+  color: #2563eb;
+}
+
+.status-badge.review {
+  background: #f0e8ff;
+  color: #7c3aed;
+}
+
+.status-badge.completed {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+/* Priority */
+
+.priority-badge.high {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.priority-badge.medium {
+  background: #fff3d6;
+  color: #f59e0b;
+}
+
+.priority-badge.low {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+/* =========================
+   ACTIONS
+========================= */
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-btn {
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+
+  padding: 4px;
+
+  display: flex;
+  align-items: center;
+}
+
+.icon-btn .material-icons {
+  font-size: 20px;
+}
+
+.icon-btn.view {
+  color: #2563eb;
+}
+
+.icon-btn.edit {
+  color: #2563eb;
+}
+
+.icon-btn.delete {
+  color: #ef4444;
+}
+
+.icon-btn:hover {
+  transform: scale(1.1);
+}
+
+/* =========================
+   NO TASKS
+========================= */
+
+.no-tasks {
+  text-align: center;
+  padding: 40px;
+
+  color: #6b7280;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-top: 20px;
+
+  color: #6b7280;
+
+  font-size: 14px;
+}
+
+.pagination button {
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid #e1e5eb;
+
+  border-radius: 8px;
+
+  background: white;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 600;
+}
+
+.pagination button.active {
+  background: #2563eb;
+  color: white;
+
+  border-color: #2563eb;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination .material-icons {
+  font-size: 20px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+  .filters {
+    flex-wrap: wrap;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .task-page {
+    padding: 18px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .create-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-group select {
+    width: 100%;
+  }
+
+  .table-footer {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+}
+.icon-btn {
+  text-decoration: none;
+}

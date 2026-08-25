@@ -1,0 +1,255 @@
+<div class="dashboard">
+  <!-- =========================
+       PAGE HEADER
+  ========================== -->
+
+  <div class="page-header">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Here's what's happening with your tasks today.</p>
+    </div>
+
+    <div class="welcome-message">
+      <span class="material-icons">waving_hand</span>
+      <span>Welcome back, John</span>
+    </div>
+  </div>
+
+  <!-- =========================
+       STATISTICS
+  ========================== -->
+
+  <div class="stats-container">
+    <!-- Total Tasks -->
+    <div class="stat-card total">
+      <div class="stat-content">
+        <p>Total Tasks</p>
+        <h2>{{ totalTasks }}</h2>
+      </div>
+
+      <div class="stat-icon">
+        <span class="material-icons">assignment</span>
+      </div>
+    </div>
+
+    <!-- My Tasks -->
+    <div class="stat-card my-tasks">
+      <div class="stat-content">
+        <p>My Tasks</p>
+        <h2>{{ myTasks }}</h2>
+      </div>
+
+      <div class="stat-icon">
+        <span class="material-icons">person</span>
+      </div>
+    </div>
+
+    <!-- To Do -->
+    <div class="stat-card todo-card">
+      <div class="stat-content">
+        <p>To Do</p>
+        <h2>{{ todo }}</h2>
+      </div>
+
+      <div class="stat-icon">
+        <span class="material-icons">pending_actions</span>
+      </div>
+    </div>
+
+    <!-- In Progress -->
+    <div class="stat-card progress">
+      <div class="stat-content">
+        <p>In Progress</p>
+        <h2>{{ inProgress }}</h2>
+      </div>
+
+      <div class="stat-icon">
+        <span class="material-icons">autorenew</span>
+      </div>
+    </div>
+
+    <!-- Completed -->
+    <div class="stat-card completed">
+      <div class="stat-content">
+        <p>Completed</p>
+        <h2>{{ completed }}</h2>
+      </div>
+
+      <div class="stat-icon">
+        <span class="material-icons">check_circle</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       MIDDLE SECTION
+  ========================== -->
+
+  <div class="middle-section">
+    <!-- =========================
+         TASK STATUS OVERVIEW
+    ========================== -->
+
+    <div class="dashboard-card">
+      <div class="card-header">
+        <h2>Task Status Overview</h2>
+      </div>
+
+      <div class="status-content">
+        <!-- Dynamic Donut Chart -->
+        <div class="donut-chart" [style.background]="statusChart">
+          <div class="donut-center">
+            <strong>{{ totalTasks }}</strong>
+            <span>Total Tasks</span>
+          </div>
+        </div>
+
+        <!-- Status Legend -->
+        <div class="status-list">
+          <div class="status-item">
+            <span class="status-dot todo"></span>
+            <span>To Do</span>
+            <strong>{{ todo }}</strong>
+          </div>
+
+          <div class="status-item">
+            <span class="status-dot in-progress"></span>
+            <span>In Progress</span>
+            <strong>{{ inProgress }}</strong>
+          </div>
+
+          <div class="status-item">
+            <span class="status-dot review"></span>
+            <span>Review</span>
+            <strong>{{ review }}</strong>
+          </div>
+
+          <div class="status-item">
+            <span class="status-dot completed-dot"></span>
+            <span>Completed</span>
+            <strong>{{ completed }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================
+         UPCOMING DEADLINES
+    ========================== -->
+
+    <div class="dashboard-card">
+      <div class="card-header">
+        <h2>Upcoming Deadlines</h2>
+      </div>
+
+      <div class="deadline-list">
+        @if (upcomingDeadlines.length === 0) {
+          <div class="no-deadlines">
+            <span class="material-icons">event_available</span>
+            <p>No upcoming deadlines</p>
+          </div>
+        } @else {
+          @for (task of upcomingDeadlines; track task.id) {
+            <div class="deadline-item">
+              <div class="deadline-info">
+                <strong>{{ task.title }}</strong>
+
+                <span>
+                  {{ formatDate(task.dueDate) }}
+                </span>
+              </div>
+
+              <span
+                class="deadline-badge"
+                [class.overdue]="getDeadlineClass(task) === 'overdue'"
+                [class.warning]="getDeadlineClass(task) === 'warning'"
+              >
+                {{ getDeadlineText(task) }}
+              </span>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       RECENT TASKS
+  ========================== -->
+
+  <div class="dashboard-card recent-card">
+    <div class="card-header">
+      <h2>Recent Tasks</h2>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Assignee</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Due Date</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (task of recentTasks; track task.id) {
+            <tr>
+              <!-- Task -->
+              <td>
+                <div class="task-name">
+                  <span class="material-icons"> assignment </span>
+
+                  {{ task.title }}
+                </div>
+              </td>
+
+              <!-- Assignee -->
+              <td>
+                {{ task.assignee }}
+              </td>
+
+              <!-- Status -->
+              <td>
+                <span
+                  class="status-badge"
+                  [class.status-progress]="task.status === 'In Progress'"
+                  [class.status-completed]="task.status === 'Completed'"
+                  [class.status-todo]="task.status === 'To Do'"
+                  [class.status-review]="task.status === 'Review'"
+                >
+                  {{ task.status }}
+                </span>
+              </td>
+
+              <!-- Priority -->
+              <td>
+                <span
+                  class="priority-badge"
+                  [class.priority-high]="task.priority === 'High'"
+                  [class.priority-medium]="task.priority === 'Medium'"
+                  [class.priority-low]="task.priority === 'Low'"
+                >
+                  {{ task.priority }}
+                </span>
+              </td>
+
+              <!-- Due Date -->
+              <td>
+                {{ formatDate(task.dueDate) }}
+              </td>
+            </tr>
+          }
+
+          @if (recentTasks.length === 0) {
+            <tr>
+              <td colspan="5" class="no-tasks">No tasks available.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

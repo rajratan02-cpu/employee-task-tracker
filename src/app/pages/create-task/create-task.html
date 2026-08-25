@@ -1,0 +1,91 @@
+<div class="task-form-page">
+  <!-- Header -->
+  <div class="form-header">
+    <button class="back-btn" (click)="cancel()">
+      <span class="material-icons">arrow_back</span>
+    </button>
+
+    <div>
+      <h2>{{ isEditMode ? 'Edit Task' : 'Create Task' }}</h2>
+      <p>
+        {{ isEditMode ? 'Update task details' : 'Create a new task' }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div class="form-card">
+    <!-- Title -->
+    <div class="form-group full-width">
+      <label> Title <span>*</span> </label>
+
+      <input type="text" [(ngModel)]="task.title" placeholder="Enter task title" />
+    </div>
+
+    <!-- Description -->
+    <div class="form-group full-width">
+      <label> Description <span>*</span> </label>
+
+      <textarea
+        [(ngModel)]="task.description"
+        placeholder="Enter task description"
+        rows="5"
+      ></textarea>
+    </div>
+
+    <!-- Three columns -->
+    <div class="form-row">
+      <!-- Assignee -->
+      <div class="form-group">
+        <label> Assignee <span>*</span> </label>
+
+        <select [(ngModel)]="task.assignee">
+          <option value="John Doe">John Doe</option>
+          <option value="Jane Smith">Jane Smith</option>
+          <option value="Mike Johnson">Mike Johnson</option>
+          <option value="Sarah Wilson">Sarah Wilson</option>
+          <option value="Bruce Banner">Bruce Banner</option>
+        </select>
+      </div>
+
+      <!-- Priority -->
+      <div class="form-group">
+        <label> Priority <span>*</span> </label>
+
+        <select [(ngModel)]="task.priority">
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+
+      <!-- Due Date -->
+      <div class="form-group">
+        <label> Due Date <span>*</span> </label>
+
+        <input type="date" [(ngModel)]="task.dueDate" />
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="form-group status-field">
+      <label> Status <span>*</span> </label>
+
+      <select [(ngModel)]="task.status">
+        <option value="To Do">To Do</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Review">Review</option>
+        <option value="Completed">Completed</option>
+      </select>
+    </div>
+
+    <!-- Buttons -->
+    <div class="form-actions">
+      <button type="button" class="cancel-btn" (click)="cancel()">Cancel</button>
+
+      <button type="button" class="save-btn" (click)="saveTask()">
+        {{ isEditMode ? 'Update Task' : 'Save Task' }}
+      </button>
+    </div>
+  </div>
+</div>

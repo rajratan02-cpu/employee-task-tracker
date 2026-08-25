@@ -1,0 +1,316 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100%;
+}
+/* You can add global styles to this file, and also import other style files */
+/* =========================================
+   MODERN DARK MODE
+========================================= */
+
+html.dark-mode,
+body.dark-mode {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+/* Main page */
+
+body.dark-mode .page-content {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+body.dark-mode .dashboard-card,
+body.dark-mode .stat-card,
+body.dark-mode .task-page,
+body.dark-mode .form-card,
+body.dark-mode .profile-card,
+body.dark-mode .settings-card {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================
+   HEADINGS
+========================================= */
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode strong {
+  color: #f8fafc;
+}
+
+/* =========================================
+   TEXT
+========================================= */
+
+body.dark-mode p {
+  color: #94a3b8;
+}
+
+body.dark-mode label {
+  color: #cbd5e1;
+}
+
+/* Don't force every span to gray.
+   This allows badges/icons to keep their colors. */
+
+body.dark-mode span {
+  color: inherit;
+}
+
+/* =========================================
+   INPUTS / SELECTS / TEXTAREA
+========================================= */
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #64748b;
+}
+
+body.dark-mode input:focus,
+body.dark-mode textarea:focus,
+body.dark-mode select:focus {
+  border-color: #3b82f6;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+body.dark-mode table {
+  color: #e5e7eb;
+}
+
+body.dark-mode thead {
+  background: #172033;
+}
+
+body.dark-mode th {
+  color: #cbd5e1;
+  border-color: #334155;
+}
+
+body.dark-mode td {
+  color: #cbd5e1;
+  border-color: #334155;
+}
+
+body.dark-mode tbody tr:hover {
+  background: #263449;
+}
+
+/* =========================================
+   DASHBOARD STAT CARDS
+========================================= */
+
+body.dark-mode .stat-content p {
+  color: #94a3b8;
+}
+
+body.dark-mode .stat-content h2 {
+  color: #f8fafc;
+}
+
+/* =========================================
+   DASHBOARD CARD HEADERS
+========================================= */
+
+body.dark-mode .card-header {
+  border-color: #334155;
+}
+
+body.dark-mode .card-header h2 {
+  color: #f8fafc;
+}
+
+body.dark-mode .card-header a {
+  color: #60a5fa;
+}
+
+/* =========================================
+   TASK PAGE
+========================================= */
+
+body.dark-mode .page-header {
+  border-color: #334155;
+}
+
+body.dark-mode .page-header h2,
+body.dark-mode .page-header h1 {
+  color: #f8fafc;
+}
+
+body.dark-mode .page-header p {
+  color: #94a3b8;
+}
+
+/* =========================================
+   FILTERS
+========================================= */
+
+body.dark-mode .search-box {
+  background: #0f172a;
+  border-color: #475569;
+}
+
+body.dark-mode .search-box input {
+  background: transparent;
+  color: #f8fafc;
+}
+
+body.dark-mode .filter-group select {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+body.dark-mode .reset-btn {
+  background: #1e293b;
+  color: #cbd5e1;
+  border-color: #475569;
+}
+
+body.dark-mode .reset-btn:hover {
+  background: #334155;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+body.dark-mode .cancel-btn {
+  background: #1e293b;
+  color: #cbd5e1;
+  border-color: #475569;
+}
+
+body.dark-mode .cancel-btn:hover {
+  background: #334155;
+}
+
+/* =========================================
+   FOOTER / PAGINATION
+========================================= */
+
+body.dark-mode .table-footer {
+  color: #94a3b8;
+}
+
+body.dark-mode .pagination button {
+  background: #1e293b;
+  color: #cbd5e1;
+  border-color: #475569;
+}
+
+body.dark-mode .pagination button:hover {
+  background: #334155;
+}
+
+body.dark-mode .pagination button.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+/* =========================================
+   SETTINGS
+========================================= */
+
+body.dark-mode .settings-card {
+  color: #e5e7eb;
+}
+
+body.dark-mode .settings-card h2,
+body.dark-mode .settings-card h3 {
+  color: #f8fafc;
+}
+
+/* =========================================
+   LINKS
+========================================= */
+
+body.dark-mode a {
+  color: #60a5fa;
+}
+
+/* =========================================
+   DIVIDERS
+========================================= */
+
+body.dark-mode hr {
+  border-color: #334155;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+body.dark-mode ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+body.dark-mode ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 10px;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}

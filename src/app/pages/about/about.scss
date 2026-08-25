@@ -1,0 +1,358 @@
+.about-page {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h2 {
+  margin: 0;
+
+  font-size: 28px;
+  font-weight: 700;
+
+  color: #111827;
+}
+
+.page-header p {
+  margin: 6px 0 0;
+
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.about-hero {
+  background: white;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+
+  padding: 35px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 28px;
+
+  margin-bottom: 20px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.hero-icon {
+  width: 85px;
+  height: 85px;
+
+  flex-shrink: 0;
+
+  border-radius: 18px;
+
+  background: #eaf0ff;
+
+  color: #2563eb;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-icon .material-icons {
+  font-size: 48px;
+}
+
+.hero-content h1 {
+  margin: 0;
+
+  font-size: 32px;
+
+  color: #111827;
+}
+
+.hero-content p {
+  max-width: 800px;
+
+  margin: 10px 0 12px;
+
+  color: #6b7280;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+}
+
+.version {
+  display: inline-block;
+
+  padding: 5px 10px;
+
+  border-radius: 6px;
+
+  background: #f3f4f6;
+
+  color: #6b7280;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+/* =========================
+   COMMON CARD
+========================= */
+
+.about-card {
+  background: white;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 14px;
+
+  margin-bottom: 20px;
+
+  overflow: hidden;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+  padding: 20px 24px;
+
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.card-header h3 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 18px;
+}
+
+.card-header p {
+  margin: 6px 0 0;
+
+  color: #6b7280;
+
+  font-size: 13px;
+}
+
+/* =========================
+   FEATURES
+========================= */
+
+.feature-grid {
+  padding: 24px;
+
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 24px;
+}
+
+.feature {
+  display: flex;
+
+  gap: 15px;
+
+  padding: 18px;
+
+  border: 1px solid #eef0f4;
+
+  border-radius: 10px;
+
+  transition: 0.2s;
+}
+
+.feature:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.feature-icon {
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-icon .material-icons {
+  font-size: 22px;
+}
+
+.blue {
+  background: #eaf0ff;
+  color: #2563eb;
+}
+
+.purple {
+  background: #f0e7ff;
+  color: #7c3aed;
+}
+
+.orange {
+  background: #fff3d6;
+  color: #d97706;
+}
+
+.green {
+  background: #e4f8eb;
+  color: #16a34a;
+}
+
+.feature h4 {
+  margin: 0;
+
+  font-size: 15px;
+
+  color: #111827;
+}
+
+.feature p {
+  margin: 6px 0 0;
+
+  color: #6b7280;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+/* =========================
+   MISSION
+========================= */
+
+.mission-content {
+  padding: 25px;
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 18px;
+}
+
+.mission-icon {
+  color: #2563eb;
+
+  font-size: 30px;
+}
+
+.mission-content p {
+  margin: 0;
+
+  color: #4b5563;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+/* =========================
+   TECHNOLOGY
+========================= */
+
+.technology-list {
+  padding: 24px;
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.technology-list span {
+  padding: 9px 15px;
+
+  border-radius: 7px;
+
+  background: #f3f6ff;
+
+  color: #2563eb;
+
+  border: 1px solid #dbe5ff;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.about-footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 20px;
+
+  color: #6b7280;
+
+  font-size: 13px;
+}
+
+.about-footer .material-icons {
+  font-size: 17px;
+
+  color: #2563eb;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 800px) {
+  .about-hero {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    padding: 25px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .about-page {
+    padding: 0;
+  }
+
+  .about-hero {
+    padding: 20px;
+  }
+
+  .hero-content h1 {
+    font-size: 26px;
+  }
+
+  .feature-grid {
+    padding: 15px;
+  }
+}

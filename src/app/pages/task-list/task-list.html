@@ -1,0 +1,173 @@
+<div class="task-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h2>Task List</h2>
+      <p>Manage and track all tasks</p>
+    </div>
+
+    <a routerLink="/create-task" class="create-btn">
+      <span class="material-icons">add</span>
+      Create Task
+    </a>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <!-- Search -->
+    <div class="search-box">
+      <span class="material-icons">search</span>
+
+      <input type="text" placeholder="Search tasks..." [(ngModel)]="searchText" />
+    </div>
+
+    <!-- Status -->
+    <div class="filter-group">
+      <label>Status</label>
+
+      <select [(ngModel)]="selectedStatus">
+        <option value="All">All</option>
+        <option value="To Do">To Do</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Review">Review</option>
+        <option value="Completed">Completed</option>
+      </select>
+    </div>
+
+    <!-- Priority -->
+    <div class="filter-group">
+      <label>Priority</label>
+
+      <select [(ngModel)]="selectedPriority">
+        <option value="All">All</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+    </div>
+
+    <!-- Assignee -->
+    <div class="filter-group">
+      <label>Assignee</label>
+
+      <select [(ngModel)]="selectedAssignee">
+        <option value="All">All</option>
+        <option value="John Doe">John Doe</option>
+        <option value="Jane Smith">Jane Smith</option>
+        <option value="Mike Johnson">Mike Johnson</option>
+        <option value="Sarah Wilson">Sarah Wilson</option>
+        <option value="Bruce Banner">Bruce Banner</option>
+      </select>
+    </div>
+
+    <!-- Reset -->
+    <button type="button" class="reset-btn" (click)="resetFilters()">
+      <span class="material-icons">restart_alt</span>
+      Reset
+    </button>
+  </div>
+
+  <!-- Task Table -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Assignee</th>
+          <th>Status</th>
+          <th>Priority</th>
+          <th>Due Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (task of filteredTasks; track task.id) {
+          <tr>
+            <!-- Task -->
+            <td class="task-title">
+              {{ task.title }}
+            </td>
+
+            <!-- Assignee -->
+            <td>
+              <div class="assignee">
+                <img
+                  class="profile-image"
+                  [src]="getProfileImage(task.assignee)"
+                  [alt]="task.assignee"
+                />
+
+                <span>{{ task.assignee }}</span>
+              </div>
+            </td>
+
+            <!-- Status -->
+            <td>
+              <span
+                class="status-badge"
+                [class.todo]="task.status === 'To Do'"
+                [class.progress]="task.status === 'In Progress'"
+                [class.review]="task.status === 'Review'"
+                [class.completed]="task.status === 'Completed'"
+              >
+                {{ task.status }}
+              </span>
+            </td>
+
+            <!-- Priority -->
+            <td>
+              <span
+                class="priority-badge"
+                [class.high]="task.priority === 'High'"
+                [class.medium]="task.priority === 'Medium'"
+                [class.low]="task.priority === 'Low'"
+              >
+                {{ task.priority }}
+              </span>
+            </td>
+
+            <!-- Due Date -->
+            <td>
+              {{ task.dueDate }}
+            </td>
+
+            <!-- Actions -->
+            <td>
+              <div class="actions">
+                <!-- Edit -->
+                <a class="icon-btn edit" title="Edit" [routerLink]="['/create-task', task.id]">
+                  <span class="material-icons">edit</span>
+                </a>
+
+                <!-- Delete -->
+                <button
+                  type="button"
+                  class="icon-btn delete"
+                  title="Delete"
+                  (click)="deleteTask(task.id)"
+                >
+                  <span class="material-icons">delete</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        }
+
+        <!-- No Tasks -->
+        @if (filteredTasks.length === 0) {
+          <tr>
+            <td colspan="6" class="no-tasks">No tasks found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Footer -->
+  <div class="table-footer">
+    <span>
+      Showing {{ filteredTasks.length }} task{{ filteredTasks.length === 1 ? '' : 's' }}
+    </span>
+  </div>
+</div>

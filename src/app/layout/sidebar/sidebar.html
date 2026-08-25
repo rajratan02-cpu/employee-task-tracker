@@ -1,0 +1,65 @@
+<div class="sidebar" [class.collapsed]="collapsed">
+  <!-- Logo -->
+  <div class="logo">
+    <span class="material-icons">task_alt</span>
+
+    <h2 *ngIf="!collapsed">TaskTracker</h2>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <!-- Dashboard -->
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      [title]="collapsed ? 'Dashboard' : ''"
+    >
+      <span class="material-icons">dashboard</span>
+
+      <span *ngIf="!collapsed"> Dashboard </span>
+    </a>
+
+    <!-- Tasks -->
+    <a routerLink="/tasks" routerLinkActive="active" [title]="collapsed ? 'Tasks' : ''">
+      <span class="material-icons">assignment</span>
+
+      <span *ngIf="!collapsed"> Tasks </span>
+    </a>
+
+    <!-- Create Task -->
+    <a routerLink="/create-task" routerLinkActive="active" [title]="collapsed ? 'Create Task' : ''">
+      <span class="material-icons">add_circle</span>
+
+      <span *ngIf="!collapsed"> Create Task </span>
+    </a>
+
+    <!-- Profile -->
+    <a routerLink="/profile" routerLinkActive="active" [title]="collapsed ? 'Profile' : ''">
+      <span class="material-icons">person</span>
+
+      <span *ngIf="!collapsed"> Profile </span>
+    </a>
+
+    <!-- Settings -->
+    <a routerLink="/settings" routerLinkActive="active" [title]="collapsed ? 'Settings' : ''">
+      <span class="material-icons">settings</span>
+
+      <span *ngIf="!collapsed"> Settings </span>
+    </a>
+
+    <!-- About -->
+    <a routerLink="/about" routerLinkActive="active" [title]="collapsed ? 'About' : ''">
+      <span class="material-icons">info</span>
+
+      <span *ngIf="!collapsed"> About </span>
+    </a>
+  </nav>
+
+  <!-- Logout -->
+  <button class="logout-btn" (click)="logout()">
+    <span class="material-icons"> logout </span>
+
+    <span *ngIf="!collapsed"> Logout </span>
+  </button>
+</div>

@@ -1,0 +1,79 @@
+<div class="profile-page">
+  <!-- Header -->
+  <div class="profile-header">
+    <div>
+      <h2>My Profile</h2>
+      <p>View your account information</p>
+    </div>
+  </div>
+
+  <!-- Profile Card -->
+  <div class="profile-card">
+    <!-- Avatar -->
+    <div class="profile-avatar">
+      {{ username.charAt(0).toUpperCase() }}
+    </div>
+
+    <div class="profile-name">
+      <h2>{{ firstName }} {{ lastName }}</h2>
+
+      <p>@{{ username }}</p>
+    </div>
+
+    <!-- Information -->
+    <div class="profile-info">
+      <div class="info-item">
+        <span class="material-icons">person</span>
+
+        <div>
+          <label>Username</label>
+          <p>{{ username }}</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <span class="material-icons">email</span>
+
+        <div>
+          <label>Email</label>
+          <p>{{ email }}</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <span class="material-icons">badge</span>
+
+        <div>
+          <label>First Name</label>
+          <p>{{ firstName }}</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <span class="material-icons">person_outline</span>
+
+        <div>
+          <label>Last Name</label>
+          <p>{{ lastName }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roles -->
+    <div class="roles-section">
+      <h3>Roles</h3>
+
+      <div class="roles">
+        @for (role of roles; track role) {
+          <span class="role-badge">
+            {{ role }}
+          </span>
+        }
+
+        @if (roles.length === 0) {
+          <span class="role-badge"> User </span>
+        }
+      </div>
+    </div>
+  </div>
+</div>
